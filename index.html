@@ -1,0 +1,140 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cartita secreta para mi bebé</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fce4ec;
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .active {
+      display: flex;
+    }
+    .password-screen {
+      flex-direction: column;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background-color: #f48fb1;
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #fff0f6;
+      border: 3px solid #f8bbd0;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.6;
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Enter password</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 16 junio 2025 </h3>
+    <h4>💌 Mi mujer hermosa </h4>
+    <p>
+      Quiero que sepas lo feliz y afortunado que me siento dia a dia por tenerte en mi vida. Eres lo mejor que me ha pasado mi vida.
+      Me haces sentir tan amado, cuidado, respetado, valorado y deseado siempre mi vida, y de igual manera quiero hacerte sentir siempre
+      asi mi amor, que en todo momento sientas el gran amor que siento por ti.
+    </p>
+    <p>
+      Eres el amor de mi infinita eternidad, me demuestras que me amas en todo momento amor, con palabras, con detalles, con todo mi amor.
+      Gracias por estar siempre conmigo, por apoyarme, por amarme y por permitirme amarte, por permitirme estar a mi lado y abrir tu corazoncito
+      de nuevo conmigo mi cielo, por darme tu tiempo, tu comprensión y una relacion tan hermosa como la que tenemos mi vida preciosa.
+    </p>
+    <p>
+      Me das tanta paz, tanto amor, muchisima motivacion de lograr tantas cosas amor, porque quiero darte la mejor version de mi, no mereces menos
+      mi amor, quiero darte todo lo bonito de este mundo, darte una relacion muy preciosa, ser el mejor hombre para ti, que nunca te arrepientas de haberme 
+      permitido entrar a tu vida, valoro muchisimo que lo hayas hecho mi amor y no pienso desaprovechar esa oportunidad, no pienso fallarte jamas mi vida, 
+      quiero estar siempre a tu lado mi amor.
+    </p>
+    <p>
+      Te amo de aqui al final del universo a pasitos de turtuguita bebé, mi mujer hermosa. ♡
+    </p>
+  </div>
+</div>
+
+<script>
+  const correctPassword = '1606';
+  let input = '';
+
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+    }
+
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
